@@ -1,0 +1,8 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>مرحبًا @ViewBag.Username 🎉</h2>
+<p>هنا تقدر تبدأ في إنشاء الاستبيان أو إدارة بياناتك.</p>
+<a class="btn btn-primary" asp-action="CreateSurvey">إنشاء استبيان جديد</a>

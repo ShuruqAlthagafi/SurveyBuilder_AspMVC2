@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "إنشاء استبيان";
+}
+
+<div class="survey-box">
+    <h2>إنشاء استبيان جديد</h2>
+
+    <form asp-action="CreateSurvey" method="post">
+        <div class="mb-3">
+            <label>عنوان الاستبيان</label>
+            <input type="text" name="Title" class="form-control" required />
+        </div>
+
+        <div id="questions-container">
+            <div class="mb-2">
+                <input type="text" name="Questions" class="form-control" placeholder="اكتب سؤال" required />
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-add-question" onclick="addQuestion()">إضافة سؤال آخر</button>
+        <button type="submit" class="btn btn-create">إنشاء</button>
+    </form>
+</div>
+
+<script>
+    function addQuestion() {
+        const container = document.getElementById("questions-container");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = "Questions";
+        input.className = "form-control mb-2";
+        input.placeholder = "اكتب سؤال";
+        input.required = true;
+        container.appendChild(input);
+    }
+</script>
